@@ -1,0 +1,34 @@
+# ============================================
+# SECURITY FOR UPLOADS FOLDER
+# ============================================
+# Prevent PHP execution in uploads folder
+# ============================================
+
+# Disable PHP execution
+<FilesMatch "\.(php|php5|php7|phtml|phar)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+
+# Force download for certain file types
+<FilesMatch "\.(exe|bat|sh|cgi|pl)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Set proper MIME types
+<IfModule mod_mime.c>
+    RemoveType .php
+    RemoveType .php5
+    RemoveType .php7
+    RemoveType .phtml
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>

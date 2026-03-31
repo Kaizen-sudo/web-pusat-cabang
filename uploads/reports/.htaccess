@@ -1,0 +1,28 @@
+# ============================================
+# SECURITY FOR REPORTS UPLOADS FOLDER
+# ============================================
+# Prevent any script execution
+# ============================================
+
+# Disable all script execution
+<FilesMatch "\.(php|php5|php7|php8|phtml|phar|js|asp|aspx|jsp|cgi|pl|py|rb|sh|bat|exe)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+
+# Force download for all files
+<IfModule mod_headers.c>
+    Header set Content-Disposition attachment
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Content-Security-Policy "default-src 'none'"
+</IfModule>
+
+# Deny access to hidden files
+<FilesMatch "^\.">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
